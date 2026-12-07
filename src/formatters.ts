@@ -1,4 +1,4 @@
-import { isAnyTimestamp, normalizeTimestamp, type StandardTimestamp } from "./timestamp";
+import { isAnyTimestamp, normalizeTimestamp, type StandardTimestamp } from "./timestamp.js";
 
 const SHORT_MONTHS = [
   "Jan", "Feb", "Mar", "Apr", "May", "Jun",

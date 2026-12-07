@@ -1,4 +1,4 @@
-import { COUNTRY_CODE_LENGTH, normalizePhoneNumber } from "./phone-validator";
+import { COUNTRY_CODE_LENGTH, normalizePhoneNumber } from "./phone-validator.js";
 
 const E164_REGEX = /^27\d{9}$/;
 const DIGIT_ONLY_REGEX = /\D+/g;
@@ -8,7 +8,7 @@ export {
   isValidSAMobileNumber,
   isValidSAPhoneNumber,
   normalizePhoneNumber,
-} from "./phone-validator";
+} from "./phone-validator.js";
 
 /** Render a stored/raw SA phone string as `0XX XXX XXXX`. */
 export function formatSAPhoneDisplay(phone: string): string {

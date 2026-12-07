@@ -7,7 +7,7 @@ import {
   startOfDay,
   subDays,
 } from "date-fns";
-import { isSaPublicHolidayKey } from "./sa-holidays";
+import { isSaPublicHolidayKey } from "./sa-holidays.js";
 
 export interface VatPeriodDefinition {
   periodLabel: string;
