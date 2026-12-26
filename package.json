@@ -1,6 +1,6 @@
 {
   "name": "@epicscrum/sa-utils",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Shared South African date, ZAR currency, SARS VAT calendar, E.164 phone, and Firestore payload utilities for @epicscrum/* apps.",
   "type": "module",
   "sideEffects": false,

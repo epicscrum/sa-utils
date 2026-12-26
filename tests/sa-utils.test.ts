@@ -24,10 +24,14 @@ describe("@epicscrum/sa-utils", () => {
   it("formats ZAR and compact ZAR cleanly", () => {
     expect(formatZAR(1234.56)).toMatch(/^R\s?1\s?234\.56$/);
     expect(formatCompactZAR(1_070_000)).toBe("R 1.07M");
+    expect(formatCompactZAR(995_000)).toBe("R 1M");
+    expect(formatCompactZAR(161_200, 10_000)).toBe("R 161.2K");
+    expect(formatCompactZAR(161_200)).toBe("R 161K");
   });
 
   it("normalises and formats SA phone numbers", () => {
     expect(normalizePhoneNumber("+27 83 123 4567")).toBe("27831234567");
+    expect(normalizePhoneNumber("+27 (0) 21 671 6122")).toBe("27216716122");
     expect(formatSAPhoneDisplay("27831234567")).toBe("083 123 4567");
   });
 
