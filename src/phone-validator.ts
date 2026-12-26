@@ -89,10 +89,16 @@ export function normalizePhoneNumber(phone: string): string {
     return "";
   }
 
-  // 4. Coerce the national `0` trunk prefix to the `27` country code.
-  //    `0821234567` → `27821234567`.
+  // 4. Coerce the national `0` trunk prefix to the `27` country code,
+  //    or strip a redundant legacy `(0)` trunk digit after `27`.
+  //    `0821234567` → `27821234567`, `270216716122` → `27216716122`.
   if (digits.startsWith("0")) {
     digits = `27${digits.slice(1)}`;
+  } else if (
+    digits.startsWith("270") &&
+    digits.length === COUNTRY_CODE_LENGTH + 10
+  ) {
+    digits = `27${digits.slice(3)}`;
   } else if (!digits.startsWith("27")) {
     // 5. Bare 9-digit national form (no trunk prefix and no country
     //    code) — assume SA and prepend `27`.

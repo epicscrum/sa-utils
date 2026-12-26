@@ -86,14 +86,15 @@ export const formatCompactZAR = (
   if (abs < threshold) return formatZAR(value);
   try {
     const sign = value < 0 ? "-" : "";
-    if (abs < 100_000) {
-      const oneDecimal = (abs / 1_000).toFixed(1).replace(/\.0$/, "");
-      return `${sign}R ${oneDecimal}K`;
-    }
+    const oneDecimalK = threshold < 100_000;
     if (abs >= 995_000) {
       const roundedAbs = Math.round(abs / 10_000) * 10_000;
       const trimmed = (roundedAbs / 1_000_000).toFixed(2).replace(/\.?0+$/, "");
       return `${sign}R ${trimmed}M`;
+    }
+    if (abs < 100_000 || oneDecimalK) {
+      const oneDecimal = (abs / 1_000).toFixed(1).replace(/\.0$/, "");
+      return `${sign}R ${oneDecimal}K`;
     }
     return `${sign}R ${Math.round(abs / 1_000)}K`;
   } catch {
